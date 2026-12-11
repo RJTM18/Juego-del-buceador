@@ -72,6 +72,7 @@ namespace Juegodelbuceador {
 			this->Controls->Add(this->pnlSprite);
 			this->Name = L"FrmGame";
 			this->Text = L"FrmGame";
+			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &FrmGame::FrmGame_load);
 			this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &FrmGame::FrmGame_keyDown);
 			this->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &FrmGame::FrmGame_keyUp);
@@ -93,10 +94,10 @@ namespace Juegodelbuceador {
 				buceador->Height,
 				/* columns */ 4,
 				/* rows */ 4,
-				/* scale */ 1,
+				/* scale */ 2,
 				pnlSprite->Width / 2,
 				0,
-				40
+				60
 			);
 
 			Timer->Enabled = true;
@@ -112,7 +113,7 @@ namespace Juegodelbuceador {
 			BufferedGraphics^ buffer = BufferedGraphicsManager::Current->Allocate(canvas, pnlSprite->ClientRectangle);
 			buffer->Graphics->DrawImage(fondoNivel1, 0, 0, pnlSprite->Width, pnlSprite->Height);
 
-			gestor->drawBuceador(canvas, buceador);
+			gestor->drawBuceador(buffer->Graphics, buceador);
 			buffer->Render(canvas);
 
 			delete buffer;
@@ -124,6 +125,7 @@ namespace Juegodelbuceador {
 			if (e->KeyCode == Keys::Down || e->KeyCode == Keys::S)	keyPressed = Directions::Down;
 			if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A)	keyPressed = Directions::Left;
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) keyPressed = Directions::Right;
+			if (e->KeyCode == Keys::Space) gestor->buceadorShoots();
 		};
 
 		private: System::Void FrmGame_keyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {

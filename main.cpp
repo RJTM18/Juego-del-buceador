@@ -1,8 +1,13 @@
 #include "pch.h"
+#include "FrmGame.h"
 
 using namespace System;
+using namespace System::Windows::Forms;
 
-int main(array<System::String ^> ^args)
-{
+[STAThread]
+int main(array<System::String^> ^args) {
+    Application::EnableVisualStyles();
+    Application::SetCompatibleTextRenderingDefault(false);
+    Application::Run(gcnew Juegodelbuceador::FrmGame());
     return 0;
 }

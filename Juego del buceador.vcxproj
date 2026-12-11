@@ -147,6 +147,7 @@
     </ClInclude>
     <ClInclude Include="JuegoGestor.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Pocima.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="Buceador.h" />

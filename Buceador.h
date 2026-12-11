@@ -4,8 +4,10 @@
 class Buceador : public Sprite {
 public:
 	Buceador(int WidthSpriteSheet, int HeightSpriteSheet, int Columns, int Rows, int Scale, int X, int Y, int Speed) :
-		Sprite(WidthSpriteSheet, HeightSpriteSheet, Columns, Rows, Scale, X, Y, Speed) {};
+		Sprite(WidthSpriteSheet, HeightSpriteSheet, Columns, Rows, Scale, X, Y, Speed), IsBuceadorShooting(false) {};
 	~Buceador() {};
+
+	bool getIsBuceadorShooting() { return IsBuceadorShooting; }
 
 	void move(int widthScreen, int heightScreen, Directions direction) {
 		dx = dy = 0;
@@ -28,8 +30,8 @@ public:
 	};
 
 	void animateWalking(Directions direction) {
-		if (direction == Up)	indexY = 0;
-		if (direction == Down)  indexY = 3;
+		if (direction == Up)	indexY = 3;
+		if (direction == Down)  indexY = 0;
 		if (direction == Right) indexY = 2;
 		if (direction == Left)	indexY = 1;
 
@@ -38,4 +40,11 @@ public:
 			if (indexX >= columns) indexX = 0;
 		}
 	};
+
+	void Shoot() { 
+		IsBuceadorShooting = true;
+	};
+
+private:
+	bool IsBuceadorShooting;
 };

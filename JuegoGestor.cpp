@@ -12,3 +12,18 @@ void JuegoGestor::drawBuceador(Graphics^ g, Bitmap^ ImgBuceador) {
 void JuegoGestor::moveBuceador(Directions direction) {
 	buceador->move(widthScreen, heightScreen, direction);
 };
+
+void JuegoGestor::buceadorShoots() {
+	buceador->Shoot();
+};
+
+void JuegoGestor::ShootAnimation() {
+	nuevasPocima.push_back(new Pocima(
+		buceador->getCentroX(), 
+		buceador->getCentroY(), 
+		buceador->getWidthFrame(), //de la misma anchura que buceador 
+		buceador->getScale(), 
+		speedPocima, 
+		buceador->getindexY()  //manera numerica de indicar direccion
+	));
+};
