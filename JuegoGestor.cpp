@@ -15,9 +15,11 @@ void JuegoGestor::moveBuceador(Directions direction) {
 
 void JuegoGestor::buceadorShoots() {
 	buceador->Shoot();
+
+	if (buceador->getIsBuceadorShooting()) JuegoGestor::ShootCreation();
 };
 
-void JuegoGestor::ShootAnimation() {
+void JuegoGestor::ShootCreation() {
 	nuevasPocima.push_back(new Pocima(
 		buceador->getCentroX(), 
 		buceador->getCentroY(), 
@@ -26,4 +28,25 @@ void JuegoGestor::ShootAnimation() {
 		speedPocima, 
 		buceador->getindexY()  //manera numerica de indicar direccion
 	));
+};
+
+void JuegoGestor::AllShootMovement() {
+	if (nuevasPocima.empty()) return;
+
+	for (int i = 0; i < (int)nuevasPocima.size(); i++) {
+		nuevasPocima[i]->move(widthScreen, heightScreen);
+
+		if (nuevasPocima[i]->IsOutOfScreen(widthScreen, heightScreen)) { 
+			delete nuevasPocima[i];
+			nuevasPocima.erase(nuevasPocima.begin() + 1);
+		}
+	}
+};
+
+void JuegoGestor::AllShootDrawing(Graphics^ g) {
+	if (nuevasPocima.empty()) return;
+
+	for (int i = 0; i < (int)nuevasPocima.size(); i++) {
+		nuevasPocima[i]->drawPocima(g);
+	}
 };

@@ -14,8 +14,8 @@ public:
 
 	int getX() { return x; }
 	int getY() { return y; }
-	int getCentroX() { return x + (int)(widthFrame / 2); }
-	int getCentroY() { return y + (int)(heightFrame / 2); }
+	int getCentroX() { return x + (int)((widthFrame * scale) / 2); }
+	int getCentroY() { return y + (int)((heightFrame * scale) / 2); }
 
 	int getWidthFrame() { return widthFrame; }
 	int getScale() { return scale; }

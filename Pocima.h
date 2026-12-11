@@ -9,13 +9,17 @@ public:
 		if (directionBuceador == 0)	dy = 1;		//abajo 
 		if (directionBuceador == 1) dx = -1;	//izquierda
 		if (directionBuceador == 2) dx = 1;		//derecha
-		if (directionBuceador == 3) dx = -1;	//arriba
+		if (directionBuceador == 3) dy = -1;	//arriba
 	};
 	~Pocima() {};
 
-	void move(int widthScreen, int heightScreen, Directions direction) {
+	void move(int widthScreen, int heightScreen) {
 		x += dx * speed;
 		y += dy * speed;
+	};
+
+	bool IsOutOfScreen(int widthScreen, int heightScreen) {
+		return x < 0 || x > widthScreen - widthFrame || y < 0 || y > heightFrame - heightFrame;
 	};
 
 	void drawPocima(Graphics^ g) {

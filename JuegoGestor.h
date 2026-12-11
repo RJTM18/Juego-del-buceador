@@ -16,7 +16,9 @@ public:
 	void moveBuceador(Directions direction);
 
 	void buceadorShoots();
-	void ShootAnimation();
+	void ShootCreation();
+	void AllShootMovement();
+	void AllShootDrawing(Graphics^ g);
 
 private:
 	Buceador* buceador;
@@ -25,7 +27,6 @@ private:
 	int widthScreen, heightScreen;
 
 	//pocimas
-	int diameterPocima = 30;
 	int speedPocima = 40;
 
 };

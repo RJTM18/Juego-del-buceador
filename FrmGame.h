@@ -107,6 +107,7 @@ namespace Juegodelbuceador {
 			if (gestor == nullptr) return;
 
 			gestor->moveBuceador(keyPressed);
+			gestor->AllShootMovement();
 
 			//canvas
 			Graphics^ canvas = pnlSprite->CreateGraphics();
@@ -114,6 +115,7 @@ namespace Juegodelbuceador {
 			buffer->Graphics->DrawImage(fondoNivel1, 0, 0, pnlSprite->Width, pnlSprite->Height);
 
 			gestor->drawBuceador(buffer->Graphics, buceador);
+			gestor->AllShootDrawing(buffer->Graphics);
 			buffer->Render(canvas);
 
 			delete buffer;
